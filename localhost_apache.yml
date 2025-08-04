@@ -1,0 +1,17 @@
+---
+- name: Install and start Apache on localhost
+  hosts: localhost
+  become: yes
+  tasks:
+    - name: Install Apache on Debian/Ubuntu
+      apt:
+        name: apache2
+        state: present
+      when: ansible_os_family == "Debian"
+
+    - name: Start Apache service on Debian/Ubuntu
+      service:
+        name: apache2
+        state: started
+        enabled: yes
+      when: ansible_os_family == "Debian"
